@@ -3,67 +3,35 @@
 {% block content %}
 <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
     <div>
-        <div class="page-kicker">Dashboard Awal</div>
+        <div class="page-kicker">Dashboard</div>
         <h1 class="page-title">Sistem Informasi Pemerintahan Desa Digital</h1>
-        <p class="text-muted mb-0">Halaman ini menjadi tampilan awal untuk menggabungkan modul anggota lain.</p>
     </div>
-    <span class="badge text-bg-success px-3 py-2">Core Layout</span>
 </div>
 
-<div class="row g-3 mb-4">
+<div class="row g-3">
     <div class="col-md-4">
-        <div class="card card-hover h-100">
+        <a class="card card-hover h-100 text-decoration-none text-dark" href="{% url 'kependudukan' %}">
             <div class="card-body p-4">
                 <span class="icon-box mb-3"><i class="bi bi-people-fill"></i></span>
-                <h5 class="fw-bold">Kependudukan</h5>
-                <p class="text-muted small mb-0">Slot integrasi untuk data warga, form input, pencarian, dan detail data kependudukan.</p>
+                <h5 class="fw-bold mb-0">Kependudukan</h5>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md-4">
-        <div class="card card-hover h-100">
+        <a class="card card-hover h-100 text-decoration-none text-dark" href="{% url 'surat' %}">
             <div class="card-body p-4">
                 <span class="icon-box mb-3"><i class="bi bi-envelope-paper-fill"></i></span>
-                <h5 class="fw-bold">Surat Menyurat</h5>
-                <p class="text-muted small mb-0">Slot integrasi untuk pengajuan surat, daftar permohonan, dan pembaruan status surat.</p>
+                <h5 class="fw-bold mb-0">Surat Menyurat</h5>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md-4">
-        <div class="card card-hover h-100">
+        <a class="card card-hover h-100 text-decoration-none text-dark" href="{% url 'pengaduan' %}">
             <div class="card-body p-4">
                 <span class="icon-box mb-3"><i class="bi bi-megaphone-fill"></i></span>
-                <h5 class="fw-bold">Pengaduan</h5>
-                <p class="text-muted small mb-0">Slot integrasi untuk laporan warga, detail pengaduan, dan tanggapan petugas desa.</p>
+                <h5 class="fw-bold mb-0">Pengaduan</h5>
             </div>
-        </div>
-    </div>
-</div>
-
-<div class="card">
-    <div class="card-body p-4">
-        <div class="row g-4 align-items-center">
-            <div class="col-lg-7">
-                <h5 class="fw-bold mb-2">Ruang Kerja Utama</h5>
-                <p class="text-muted mb-0">Bagian project lead berfokus pada setup project, konfigurasi keamanan dasar, routing utama, dan layout global yang akan dipakai modul anggota lain.</p>
-            </div>
-            <div class="col-lg-5">
-                <div class="d-grid gap-2">
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-success"></i>
-                        <span class="small">Bootstrap dan ikon global tersedia</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-success"></i>
-                        <span class="small">Template dasar siap diperluas</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-success"></i>
-                        <span class="small">Struktur project siap untuk merge modul</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </a>
     </div>
 </div>
 {% endblock %}

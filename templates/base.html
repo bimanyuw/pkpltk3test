@@ -197,13 +197,19 @@
             </li>
             <div class="nav-section">Modul Aplikasi</div>
             <li class="nav-item">
-                <span class="nav-link"><i class="bi bi-people-fill"></i>Kependudukan</span>
+                <a class="nav-link" href="{% url 'kependudukan' %}">
+                    <i class="bi bi-people-fill"></i>Kependudukan
+                </a>
             </li>
             <li class="nav-item">
-                <span class="nav-link"><i class="bi bi-envelope-paper-fill"></i>Surat Menyurat</span>
+                <a class="nav-link" href="{% url 'surat' %}">
+                    <i class="bi bi-envelope-paper-fill"></i>Surat Menyurat
+                </a>
             </li>
             <li class="nav-item">
-                <span class="nav-link"><i class="bi bi-megaphone-fill"></i>Pengaduan</span>
+                <a class="nav-link" href="{% url 'pengaduan' %}">
+                    <i class="bi bi-megaphone-fill"></i>Pengaduan
+                </a>
             </li>
         </ul>
     </aside>
@@ -216,10 +222,7 @@
                         <span class="brand-mark"><i class="bi bi-buildings-fill"></i></span>
                         <span class="fw-bold">SIPDES</span>
                     </a>
-                    <div>
-                        <div class="page-kicker">Project Lead Setup</div>
-                        <div class="fw-semibold text-muted small">Kerangka utama aplikasi sebelum modul fitur digabung.</div>
-                    </div>
+                    <div class="page-kicker">Sistem Informasi Pemerintahan Desa Digital</div>
                 </div>
             </div>
         </header>

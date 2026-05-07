@@ -1,3 +1,1 @@
 Django>=4.2,<5.0
-django-axes>=6.0
-bcrypt>=4.0
