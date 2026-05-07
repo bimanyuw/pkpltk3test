@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SIPDES{% endblock %} - Sistem Informasi Pemerintahan Desa Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --surface: #ffffff;
+            --surface-soft: #f4f7fb;
+            --surface-tint: #eef8f3;
+            --ink: #18222f;
+            --muted: #667085;
+            --line: #e4eaf2;
+            --brand: #13835f;
+            --brand-dark: #0b4f43;
+            --brand-soft: #dff5eb;
+            --blue: #2563eb;
+            --amber: #f59e0b;
+            --rose: #e11d48;
+            --shadow: 0 18px 45px rgba(19, 37, 63, .10);
+            --shadow-soft: 0 10px 30px rgba(19, 37, 63, .08);
+            --radius: 8px;
+        }
+
+        * { letter-spacing: 0; }
+
+        body {
+            min-height: 100vh;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(19, 131, 95, .14), transparent 28rem),
+                linear-gradient(135deg, #f7fbff 0%, #f3f8f5 48%, #f7f8fb 100%);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        a { color: var(--brand); }
+        a:hover { color: var(--brand-dark); }
+
+        .app-shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            height: 68px;
+            background: rgba(255, 255, 255, .86);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(228, 234, 242, .84);
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: var(--radius);
+            color: #fff;
+            background: linear-gradient(135deg, var(--brand), var(--blue));
+            box-shadow: 0 12px 26px rgba(19, 131, 95, .24);
+        }
+
+        .brand-title { line-height: 1.05; }
+        .brand-title small { color: rgba(255,255,255,.72); }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            background:
+                linear-gradient(180deg, rgba(11, 79, 67, .98), rgba(16, 34, 48, .98)),
+                var(--brand-dark);
+            color: #fff;
+            padding: 18px;
+        }
+
+        .sidebar .nav-link {
+            display: flex;
+            align-items: center;
+            gap: .72rem;
+            min-height: 42px;
+            color: rgba(255,255,255,.76);
+            border-radius: var(--radius);
+            padding: .65rem .8rem;
+            transition: color .18s ease, background-color .18s ease, transform .18s ease;
+        }
+
+        .sidebar .nav-link i {
+            width: 22px;
+            display: inline-flex;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #fff;
+            background: rgba(255,255,255,.12);
+            transform: translateX(3px);
+        }
+
+        .sidebar .nav-link.active {
+            box-shadow: inset 3px 0 0 #7dd3fc;
+        }
+
+        .nav-section {
+            color: rgba(199, 238, 223, .70);
+            font-size: .72rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            padding: .95rem .8rem .35rem;
+        }
+
+        .main-panel { min-width: 0; }
+        .content-wrap { padding: 28px; }
+
+        .page-kicker {
+            color: var(--brand);
+            font-size: .74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .page-title {
+            font-size: clamp(1.45rem, 2.1vw, 2.2rem);
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .card {
+            border: 1px solid rgba(228, 234, 242, .92);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+
+        .card-hover {
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: rgba(19, 131, 95, .28);
+        }
+
+        .stat-card {
+            position: relative;
+            color: #fff;
+            min-height: 154px;
+            background: linear-gradient(135deg, #13835f, #0f766e);
+        }
+
+        .stat-card.blue { background: linear-gradient(135deg, #2563eb, #0891b2); }
+        .stat-card.amber { background: linear-gradient(135deg, #f59e0b, #dc6803); }
+        .stat-card.rose { background: linear-gradient(135deg, #e11d48, #be123c); }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            right: -32px;
+            bottom: -42px;
+            width: 130px;
+            height: 130px;
+            border: 22px solid rgba(255,255,255,.16);
+            border-radius: 999px;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: var(--radius);
+            background: rgba(255,255,255,.18);
+        }
+
+        .quick-action {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            padding: 1rem;
+            text-decoration: none;
+            color: var(--ink);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+
+        .quick-action:hover {
+            color: var(--ink);
+            transform: translateY(-3px);
+            border-color: rgba(19, 131, 95, .36);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .quick-action .icon-box,
+        .icon-box {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: var(--radius);
+            color: var(--brand-dark);
+            background: var(--brand-soft);
+        }
+
+        .btn {
+            border-radius: var(--radius);
+            font-weight: 700;
+            transition: transform .16s ease, box-shadow .16s ease;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+        .btn-success {
+            --bs-btn-bg: var(--brand);
+            --bs-btn-border-color: var(--brand);
+            --bs-btn-hover-bg: var(--brand-dark);
+            --bs-btn-hover-border-color: var(--brand-dark);
+        }
+
+        .form-control,
+        .form-select,
+        textarea,
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            border-radius: var(--radius) !important;
+            border-color: #d8e0ea !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        textarea:focus,
+        input:focus,
+        select:focus {
+            border-color: rgba(19, 131, 95, .7) !important;
+            box-shadow: 0 0 0 .22rem rgba(19, 131, 95, .12) !important;
+        }
+
+        .table {
+            --bs-table-hover-bg: #f3fbf7;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            color: #405064;
+            font-size: .78rem;
+            text-transform: uppercase;
+            background: #eef7f3 !important;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .badge {
+            border-radius: 999px;
+            padding: .44em .72em;
+            font-weight: 700;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            padding: .38rem .55rem .38rem .45rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--brand), var(--blue));
+            font-weight: 800;
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            display: grid;
+            align-items: center;
+            padding: 32px 0;
+        }
+
+        .auth-panel {
+            background:
+                linear-gradient(135deg, rgba(19, 131, 95, .92), rgba(37, 99, 235, .86)),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80");
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            min-height: 620px;
+        }
+
+        .auth-panel .auth-copy { max-width: 540px; }
+        .auth-card { box-shadow: var(--shadow); }
+
+        .fade-up {
+            animation: fadeUp .42s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 991.98px) {
+            .app-shell { display: block; }
+            .sidebar {
+                position: relative;
+                height: auto;
+                padding: 12px;
+            }
+            .sidebar-brand { display: none !important; }
+            .sidebar .nav {
+                flex-direction: row !important;
+                gap: .4rem;
+                overflow-x: auto;
+                padding-bottom: .35rem;
+            }
+            .sidebar .nav-link {
+                white-space: nowrap;
+                min-height: 38px;
+            }
+            .nav-section { display: none; }
+            .content-wrap { padding: 20px 14px; }
+            .topbar { height: auto; }
+            .user-chip .user-name { display: none; }
+            .auth-panel { min-height: 260px; }
+        }
+    </style>
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="sidebar-brand d-flex align-items-center gap-3 mb-4 text-decoration-none text-white" href="{% url 'dashboard' %}">
+            <span class="brand-mark"><i class="bi bi-buildings-fill"></i></span>
+            <span class="brand-title">
+                <span class="d-block fw-bold fs-5">SIPDES</span>
+                <small>Desa Digital</small>
+            </span>
+        </a>
+
+        <ul class="nav flex-column gap-1">
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
+            </li>
+            {% if user.is_operator or user.is_kepala_desa %}
+            <div class="nav-section">Kependudukan</div>
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'daftar_warga' %}active{% endif %}" href="{% url 'daftar_warga' %}"><i class="bi bi-people-fill"></i>Data Warga</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'tambah_warga' %}active{% endif %}" href="{% url 'tambah_warga' %}"><i class="bi bi-person-plus-fill"></i>Tambah Warga</a>
+            </li>
+            {% endif %}
+            <div class="nav-section">Surat Menyurat</div>
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'daftar_surat' %}active{% endif %}" href="{% url 'daftar_surat' %}"><i class="bi bi-envelope-paper-fill"></i>Permohonan Surat</a>
+            </li>
+            {% if user.is_warga %}
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'ajukan_surat' %}active{% endif %}" href="{% url 'ajukan_surat' %}"><i class="bi bi-plus-square-fill"></i>Ajukan Surat</a>
+            </li>
+            {% endif %}
+            <div class="nav-section">Pengaduan</div>
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'daftar_pengaduan' %}active{% endif %}" href="{% url 'daftar_pengaduan' %}"><i class="bi bi-megaphone-fill"></i>Pengaduan</a>
+            </li>
+            {% if user.is_warga %}
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'buat_pengaduan' %}active{% endif %}" href="{% url 'buat_pengaduan' %}"><i class="bi bi-chat-left-text-fill"></i>Buat Pengaduan</a>
+            </li>
+            {% endif %}
+            {% if user.is_kepala_desa %}
+            <div class="nav-section">Admin</div>
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'tambah_pengguna' %}active{% endif %}" href="{% url 'tambah_pengguna' %}"><i class="bi bi-person-gear"></i>Kelola Pengguna</a>
+            </li>
+            {% endif %}
+        </ul>
+    </aside>
+
+    <div class="main-panel">
+        <header class="topbar d-flex align-items-center">
+            <div class="container-fluid px-3 px-lg-4">
+                <div class="d-flex align-items-center justify-content-between gap-3">
+                    <a class="d-flex d-lg-none align-items-center gap-2 text-decoration-none text-dark" href="{% url 'dashboard' %}">
+                        <span class="brand-mark"><i class="bi bi-buildings-fill"></i></span>
+                        <span class="fw-bold">SIPDES</span>
+                    </a>
+                    <div class="d-none d-lg-block">
+                        <div class="page-kicker">Sistem Informasi Pemerintahan Desa</div>
+                        <div class="fw-semibold text-muted small">Layanan warga, surat, dan pengaduan dalam satu ruang kerja.</div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="user-chip">
+                            <span class="avatar">{{ user.get_full_name|default:user.username|first|upper }}</span>
+                            <span class="user-name small">
+                                <span class="d-block fw-bold">{{ user.get_full_name|default:user.username }}</span>
+                                <span class="text-muted">{{ user.get_role_display }}</span>
+                            </span>
+                        </div>
+                        <form method="post" action="{% url 'logout' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger btn-sm" title="Logout">
+                                <i class="bi bi-box-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-wrap fade-up">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% else %}
+<div class="auth-page">{% block auth_content %}{% endblock %}</div>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = Number(el.dataset.count || 0);
+        const duration = 700;
+        const start = performance.now();
+        const step = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            el.textContent = Math.floor(target * (1 - Math.pow(1 - progress, 3))).toLocaleString('id-ID');
+            if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    });
+</script>
+</body>
+</html>
