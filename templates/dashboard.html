@@ -3,226 +3,67 @@
 {% block content %}
 <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
     <div>
-        <div class="page-kicker">Dashboard Operasional</div>
-        <h1 class="page-title">Selamat datang, {{ user.get_full_name|default:user.username }}</h1>
-        <p class="text-muted mb-0">Pantau layanan desa dan percepat pekerjaan harian dari satu layar.</p>
+        <div class="page-kicker">Dashboard Awal</div>
+        <h1 class="page-title">Sistem Informasi Pemerintahan Desa Digital</h1>
+        <p class="text-muted mb-0">Halaman ini menjadi tampilan awal untuk menggabungkan modul anggota lain.</p>
     </div>
-    <div class="d-flex gap-2">
-        <a href="{% url 'daftar_surat' %}" class="btn btn-success"><i class="bi bi-envelope-paper me-1"></i>Surat</a>
-        <a href="{% url 'daftar_pengaduan' %}" class="btn btn-outline-secondary"><i class="bi bi-megaphone me-1"></i>Pengaduan</a>
-    </div>
+    <span class="badge text-bg-success px-3 py-2">Core Layout</span>
 </div>
 
-{% if user.is_operator or user.is_kepala_desa %}
 <div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
-        <div class="card stat-card card-hover">
-            <div class="card-body position-relative">
-                <div class="d-flex justify-content-between align-items-start mb-4">
-                    <span class="stat-icon"><i class="bi bi-people-fill"></i></span>
-                    <span class="badge bg-light text-success">Aktif</span>
-                </div>
-                <div class="small opacity-75">Total Warga Aktif</div>
-                <div class="display-6 fw-bold" data-count="{{ total_warga|default:0 }}">0</div>
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body p-4">
+                <span class="icon-box mb-3"><i class="bi bi-people-fill"></i></span>
+                <h5 class="fw-bold">Kependudukan</h5>
+                <p class="text-muted small mb-0">Slot integrasi untuk data warga, form input, pencarian, dan detail data kependudukan.</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-xl-3">
-        <a href="{% url 'daftar_surat' %}" class="text-decoration-none">
-            <div class="card stat-card blue card-hover">
-                <div class="card-body position-relative">
-                    <div class="d-flex justify-content-between align-items-start mb-4">
-                        <span class="stat-icon"><i class="bi bi-envelope-paper-fill"></i></span>
-                        <span class="badge bg-light text-primary">{{ surat_menunggu|default:0 }} baru</span>
-                    </div>
-                    <div class="small opacity-75">Permohonan Surat</div>
-                    <div class="display-6 fw-bold" data-count="{{ total_surat|default:0 }}">0</div>
-                </div>
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body p-4">
+                <span class="icon-box mb-3"><i class="bi bi-envelope-paper-fill"></i></span>
+                <h5 class="fw-bold">Surat Menyurat</h5>
+                <p class="text-muted small mb-0">Slot integrasi untuk pengajuan surat, daftar permohonan, dan pembaruan status surat.</p>
             </div>
-        </a>
+        </div>
     </div>
-    <div class="col-sm-6 col-xl-3">
-        <a href="{% url 'daftar_pengaduan' %}" class="text-decoration-none">
-            <div class="card stat-card amber card-hover">
-                <div class="card-body position-relative">
-                    <div class="d-flex justify-content-between align-items-start mb-4">
-                        <span class="stat-icon"><i class="bi bi-megaphone-fill"></i></span>
-                        <span class="badge bg-light text-warning">{{ pengaduan_menunggu|default:0 }} menunggu</span>
-                    </div>
-                    <div class="small opacity-75">Pengaduan Masuk</div>
-                    <div class="display-6 fw-bold" data-count="{{ total_pengaduan|default:0 }}">0</div>
-                </div>
-            </div>
-        </a>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="card stat-card rose card-hover">
-            <div class="card-body position-relative">
-                <div class="d-flex justify-content-between align-items-start mb-4">
-                    <span class="stat-icon"><i class="bi bi-hourglass-split"></i></span>
-                    <span class="badge bg-light text-danger">Perlu aksi</span>
-                </div>
-                <div class="small opacity-75">Pengaduan Diproses</div>
-                <div class="display-6 fw-bold" data-count="{{ pengaduan_diproses|default:0 }}">0</div>
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body p-4">
+                <span class="icon-box mb-3"><i class="bi bi-megaphone-fill"></i></span>
+                <h5 class="fw-bold">Pengaduan</h5>
+                <p class="text-muted small mb-0">Slot integrasi untuk laporan warga, detail pengaduan, dan tanggapan petugas desa.</p>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-7">
-        <div class="card h-100">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div>
-                        <h5 class="fw-bold mb-1">Aksi Cepat</h5>
-                        <p class="text-muted small mb-0">Pilih layanan yang paling sering dipakai perangkat desa.</p>
-                    </div>
-                    <i class="bi bi-lightning-charge-fill text-warning fs-4"></i>
-                </div>
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <a href="{% url 'tambah_warga' %}" class="quick-action">
-                            <span class="icon-box"><i class="bi bi-person-plus-fill"></i></span>
-                            <span><span class="d-block fw-bold">Tambah Warga</span><span class="text-muted small">Input data kependudukan</span></span>
-                        </a>
-                    </div>
-                    <div class="col-md-6">
-                        <a href="{% url 'daftar_warga' %}" class="quick-action">
-                            <span class="icon-box"><i class="bi bi-search"></i></span>
-                            <span><span class="d-block fw-bold">Cari Data</span><span class="text-muted small">Telusuri warga aktif</span></span>
-                        </a>
-                    </div>
-                    <div class="col-md-6">
-                        <a href="{% url 'daftar_surat' %}" class="quick-action">
-                            <span class="icon-box"><i class="bi bi-file-earmark-check-fill"></i></span>
-                            <span><span class="d-block fw-bold">Proses Surat</span><span class="text-muted small">{{ surat_menunggu|default:0 }} menunggu verifikasi</span></span>
-                        </a>
-                    </div>
-                    <div class="col-md-6">
-                        <a href="{% url 'daftar_pengaduan' %}" class="quick-action">
-                            <span class="icon-box"><i class="bi bi-chat-left-dots-fill"></i></span>
-                            <span><span class="d-block fw-bold">Tinjau Pengaduan</span><span class="text-muted small">{{ pengaduan_menunggu|default:0 }} laporan baru</span></span>
-                        </a>
-                    </div>
-                </div>
+<div class="card">
+    <div class="card-body p-4">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <h5 class="fw-bold mb-2">Ruang Kerja Utama</h5>
+                <p class="text-muted mb-0">Bagian project lead berfokus pada setup project, konfigurasi keamanan dasar, routing utama, dan layout global yang akan dipakai modul anggota lain.</p>
             </div>
-        </div>
-    </div>
-    <div class="col-lg-5">
-        <div class="card h-100">
-            <div class="card-body p-4">
-                <h5 class="fw-bold mb-3">Prioritas Hari Ini</h5>
-                <div class="d-flex gap-3 mb-3">
-                    <span class="icon-box"><i class="bi bi-envelope-exclamation-fill"></i></span>
-                    <div>
-                        <div class="fw-bold">{{ surat_menunggu|default:0 }} surat menunggu</div>
-                        <div class="text-muted small">Permohonan baru sebaiknya diverifikasi sebelum akhir jam layanan.</div>
+            <div class="col-lg-5">
+                <div class="d-grid gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="small">Bootstrap dan ikon global tersedia</span>
                     </div>
-                </div>
-                <div class="d-flex gap-3 mb-3">
-                    <span class="icon-box"><i class="bi bi-megaphone-fill"></i></span>
-                    <div>
-                        <div class="fw-bold">{{ pengaduan_menunggu|default:0 }} pengaduan belum ditangani</div>
-                        <div class="text-muted small">Tanggapan awal membantu warga tahu laporannya sudah diterima.</div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="small">Template dasar siap diperluas</span>
                     </div>
-                </div>
-                <div class="progress mt-4" style="height: 10px;">
-                    <div class="progress-bar bg-success" style="width: 62%;"></div>
-                    <div class="progress-bar bg-warning" style="width: 23%;"></div>
-                    <div class="progress-bar bg-danger" style="width: 15%;"></div>
-                </div>
-                <div class="d-flex justify-content-between text-muted small mt-2">
-                    <span>Selesai</span><span>Proses</span><span>Menunggu</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="small">Struktur project siap untuk merge modul</span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-{% else %}
-<div class="row g-3 mb-4">
-    <div class="col-md-6 col-xl-3">
-        <div class="card stat-card card-hover">
-            <div class="card-body position-relative">
-                <span class="stat-icon mb-4"><i class="bi bi-person-badge-fill"></i></span>
-                <div class="small opacity-75">Status Data Warga</div>
-                <div class="h3 fw-bold mb-0">{% if data_warga %}Aktif{% else %}Belum Ada{% endif %}</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6 col-xl-3">
-        <div class="card stat-card blue card-hover">
-            <div class="card-body position-relative">
-                <span class="stat-icon mb-4"><i class="bi bi-envelope-paper-fill"></i></span>
-                <div class="small opacity-75">Riwayat Surat</div>
-                <div class="display-6 fw-bold" data-count="{{ total_surat|default:0 }}">0</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6 col-xl-3">
-        <div class="card stat-card amber card-hover">
-            <div class="card-body position-relative">
-                <span class="stat-icon mb-4"><i class="bi bi-hourglass-top"></i></span>
-                <div class="small opacity-75">Surat Menunggu</div>
-                <div class="display-6 fw-bold" data-count="{{ surat_menunggu|default:0 }}">0</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6 col-xl-3">
-        <div class="card stat-card rose card-hover">
-            <div class="card-body position-relative">
-                <span class="stat-icon mb-4"><i class="bi bi-chat-left-dots-fill"></i></span>
-                <div class="small opacity-75">Pengaduan Saya</div>
-                <div class="display-6 fw-bold" data-count="{{ total_pengaduan|default:0 }}">0</div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row g-3">
-    <div class="col-lg-6">
-        <div class="card h-100">
-            <div class="card-body p-4">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <span class="icon-box"><i class="bi bi-person-vcard-fill"></i></span>
-                    <div>
-                        <h5 class="fw-bold mb-0">Data Kependudukan Saya</h5>
-                        <div class="text-muted small">Identitas dasar yang tersimpan di sistem desa.</div>
-                    </div>
-                </div>
-                {% if data_warga %}
-                <table class="table table-sm table-borderless mb-3">
-                    <tr><th class="text-muted">NIK</th><td class="font-monospace text-end">{{ data_warga.nik }}</td></tr>
-                    <tr><th class="text-muted">Nama</th><td class="text-end">{{ data_warga.nama_lengkap }}</td></tr>
-                    <tr><th class="text-muted">RT/RW</th><td class="text-end">{{ data_warga.rt }}/{{ data_warga.rw }}</td></tr>
-                    <tr><th class="text-muted">Status</th><td class="text-end">{{ data_warga.get_status_kawin_display }}</td></tr>
-                </table>
-                <a href="{% url 'detail_warga' data_warga.pk %}" class="btn btn-outline-success"><i class="bi bi-eye me-1"></i>Lihat Detail</a>
-                {% else %}
-                <div class="p-4 bg-light border rounded-2">
-                    <p class="text-muted mb-0">Data kependudukan Anda belum terdaftar. Hubungi operator desa untuk mengaktifkan layanan penuh.</p>
-                </div>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-6">
-        <div class="d-grid gap-3">
-            <a href="{% url 'ajukan_surat' %}" class="quick-action">
-                <span class="icon-box"><i class="bi bi-file-earmark-plus-fill"></i></span>
-                <span><span class="d-block fw-bold">Ajukan Surat</span><span class="text-muted small">Buat permohonan surat keterangan, domisili, dan kebutuhan administrasi lainnya.</span></span>
-            </a>
-            <a href="{% url 'daftar_surat' %}" class="quick-action">
-                <span class="icon-box"><i class="bi bi-clock-history"></i></span>
-                <span><span class="d-block fw-bold">Riwayat Surat</span><span class="text-muted small">Pantau status permohonan yang sudah pernah Anda kirim.</span></span>
-            </a>
-            <a href="{% url 'buat_pengaduan' %}" class="quick-action">
-                <span class="icon-box"><i class="bi bi-megaphone-fill"></i></span>
-                <span><span class="d-block fw-bold">Buat Pengaduan</span><span class="text-muted small">Laporkan masalah lingkungan, pelayanan, keamanan, atau fasilitas desa.</span></span>
-            </a>
-        </div>
-    </div>
-</div>
-{% endif %}
 {% endblock %}
