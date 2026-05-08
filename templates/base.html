@@ -211,7 +211,30 @@
                     <i class="bi bi-megaphone-fill"></i>Pengaduan
                 </a>
             </li>
+
+            {% if request.user.role == 'kepala_desa' %}  {# ← tambah ini #}
+            <div class="nav-section">Manajemen</div>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'tambah_pengguna' %}">
+                    <i class="bi bi-person-plus-fill"></i>Tambah Pengguna
+                </a>
+            </li>
+            {% endif %}
         </ul>
+
+        <!-- Logout -->
+        <div class="mt-auto pt-3 border-top border-white border-opacity-25">
+            <div class="d-flex align-items-center gap-2 px-2 mb-3">
+                <i class="bi bi-person-circle fs-5"></i>
+                <div>
+                    <div class="fw-semibold small">{{ request.user.get_full_name|default:request.user.username }}</div>
+                    <div class="text-white-50" style="font-size:.7rem;">{{ request.user.role|default:'-' }}</div>
+                </div>
+            </div>
+            <a class="nav-link text-danger-emphasis" href="{% url 'logout' %}">
+                <i class="bi bi-box-arrow-left"></i>Logout
+            </a>
+        </div>
     </aside>
 
     <div class="main-panel">

@@ -31,6 +31,9 @@ def login_view(request):
     - Pesan error generik (CWE-204)
     - @never_cache mencegah halaman login disimpan di cache browser
     """
+    print("is_authenticated:", request.user.is_authenticated)
+    print("user:", request.user)
+    print("session:", dict(request.session))
     if request.user.is_authenticated:
         return redirect('dashboard')
 
@@ -53,11 +56,10 @@ def login_view(request):
             # Mencegah user enumeration (CWE-204)
             messages.error(request, 'Username atau password tidak valid.')
 
-    return render(request, 'accounts/login.html', {'form': form})
+    return render(request, 'account/login.html', {'form': form})
 
 
-@login_required
-@require_http_methods(["POST"])
+@require_http_methods(["GET", "POST"])
 def logout_view(request):
     """
     Logout via POST only — CSRF protected.
@@ -81,7 +83,7 @@ def register_view(request):
         messages.success(request, 'Akun berhasil dibuat. Silakan login.')
         return redirect('login')
 
-    return render(request, 'accounts/register.html', {'form': form})
+    return render(request, 'account/register.html', {'form': form})
 
 
 def lockout_view(request, *args, **kwargs):
@@ -89,7 +91,7 @@ def lockout_view(request, *args, **kwargs):
     Halaman lockout — ditampilkan saat user gagal login 5x berturut-turut
     (dipanggil oleh django-axes via AXES_LOCKOUT_TEMPLATE).
     """
-    return render(request, 'accounts/lockout.html', status=403)
+    return render(request, 'account/lockout.html', status=403)
 
 
 @kepala_desa_required
@@ -104,4 +106,4 @@ def tambah_pengguna_view(request):
         form.save()
         messages.success(request, 'Pengguna berhasil ditambahkan.')
         return redirect('dashboard')
-    return render(request, 'accounts/tambah_pengguna.html', {'form': form})
+    return render(request, 'account/tambah_pengguna.html', {'form': form})
