@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Akun Terkunci{% endblock %}
+{% block auth_content %}
+<div class="row justify-content-center align-items-center" style="min-height:100vh;">
+    <div class="col-md-5 text-center">
+        <div class="card border-danger">
+            <div class="card-body p-5">
+                <i class="bi bi-lock-fill text-danger" style="font-size:4rem;"></i>
+                <h4 class="mt-3 text-danger">Akun Sementara Terkunci</h4>
+                <p class="text-muted">Terlalu banyak percobaan login gagal. Akun Anda terkunci sementara selama <strong>1 jam</strong>.</p>
+                <p class="small text-muted">Jika ini bukan Anda, segera hubungi operator desa.</p>
+                <a href="{% url 'login' %}" class="btn btn-outline-danger mt-2">Kembali ke Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
